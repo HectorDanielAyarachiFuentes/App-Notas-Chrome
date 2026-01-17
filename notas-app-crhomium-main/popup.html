@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Notas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <div class="container">
+    <div class="header-bar">
+      <div id="user-profile" class="header-content" style="display: none;">
+        <img id="user-avatar" src="" alt="Avatar de usuario">
+        <div class="user-info">
+          <span id="user-name"></span>
+          <span id="user-email" class="text-muted small-text"></span>
+        </div>
+      </div>
+      <div id="login-prompt" class="header-content">
+        <span class="text-muted">Sincronización desactivada</span>
+        <button id="login-btn" class="secondary small-btn">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
+            <polyline points="10 17 15 12 10 7" />
+            <line x1="15" y1="12" x2="3" y2="12" />
+          </svg>
+          Iniciar sesión
+        </button>
+      </div>
+    </div>
+    <div id="settings-container" class="header-actions">
+      <button id="settings-btn" class="btn-icon" title="Ajustes y Ayuda">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path
+            d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z">
+          </path>
+        </svg>
+      </button>
+      <div id="settings-dropdown" class="settings-menu" style="display: none;">
+        <div class="help-section">
+          <h3>Apariencia</h3>
+          <div class="setting-item">
+            <label for="theme-selector">Tema</label>
+            <select id="theme-selector" class="secondary">
+              <option value="system">Seguir al sistema</option>
+              <option value="light">Claro</option>
+              <option value="dark">Oscuro</option>
+            </select>
+          </div>
+        </div>
+        <div class="help-section">
+          <h3>Gestión de datos</h3>
+          <div class="data-actions">
+            <button id="export-btn" class="secondary">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="17 8 12 3 7 8" />
+                <line x1="12" y1="3" x2="12" y2="15" />
+              </svg>
+              Exportar
+            </button>
+            <input type="file" id="import-file-input" accept=".json" style="display: none;">
+            <button id="import-btn" class="secondary">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              Importar
+            </button>
+          </div>
+        </div>
+        <div class="help-section">
+          <h3>Sobre Nosotros</h3>
+          <div class="about-us">
+            <img src="img/dulceflamengo.png" alt="Dulce Flamengo" class="about-us-logo">
+            <p class="text-muted small-text">Desarrollado con pasión para organizar tus ideas.</p>
+          </div>
+        </div>
+        <div class="help-section">
+          <h3>Tecnologías Usadas</h3>
+          <ul>
+            <li>HTML5, CSS3, JavaScript (ES6+)</li>
+            <li>APIs de Extensión de Navegador</li>
+            <li>Google Drive API para sincronización</li>
+          </ul>
+        </div>
+        <div class="help-section">
+          <h3>Acerca de</h3>
+          <p class="text-muted small-text">Versión de la extensión: <span id="extension-version"></span></p>
+        </div>
+      </div>
+    </div>
+    <div class="tabs">
+      <button class="tab-button" data-tab="create">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+          <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+        </svg>
+        Crear
+      </button>
+      <button class="tab-button active" data-tab="history">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+          <polyline points="14 2 14 8 20 8" />
+          <line x1="16" y1="13" x2="8" y2="13" />
+          <line x1="16" y1="17" x2="8" y2="17" />
+          <polyline points="10 9 9 9 8 9" />
+        </svg>
+        Historial
+      </button>
+      <button class="tab-button" data-tab="trash">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="3 6 5 6 21 6"></polyline>
+          <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+          <line x1="10" y1="11" x2="10" y2="17"></line>
+          <line x1="14" y1="11" x2="14" y2="17"></line>
+        </svg>
+        Papelera
+      </button>
+      <button class="tab-button" data-tab="sync">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+          <circle cx="12" cy="7" r="4" />
+        </svg>
+        Cuenta
+      </button>
+    </div>
+
+    <div class="tab-content">
+      <div id="tab-create" class="tab-panel">
+        <div class="editor">
+          <h1 id="editor-title">Nueva Nota</h1>
+          <input id="title" placeholder="Título de la nota..." maxlength="100" />
+          <div class="textarea-container">
+            <textarea id="content" placeholder="Escribe tus ideas, tareas o recordatorios aquí..." rows="7"></textarea>
+            <div id="char-counter" class="char-counter"></div>
+          </div>
+          <div class="editor-actions">
+            <button id="saveBtn">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
+                <polyline points="17 21 17 13 7 13 7 21" />
+                <polyline points="7 3 7 8 15 8" />
+              </svg>
+              Guardar nota
+            </button>
+            <button id="newBtn" class="secondary">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 6h18" />
+                <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+                <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
+              </svg>
+              Limpiar
+            </button>
+          </div>
+          <div id="status" class="status"></div>
+        </div>
+      </div>
+
+      <div id="tab-history" class="tab-panel active">
+        <div class="history-header">
+          <h2>Tus notas</h2>
+          <button id="view-toggle-btn" class="btn-icon" title="Cambiar vista">
+            <svg id="view-icon-compact" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="8" y1="6" x2="21" y2="6" />
+              <line x1="8" y1="12" x2="21" y2="12" />
+              <line x1="8" y1="18" x2="21" y2="18" />
+              <line x1="3" y1="6" x2="3.01" y2="6" />
+              <line x1="3" y1="12" x2="3.01" y2="12" />
+              <line x1="3" y1="18" x2="3.01" y2="18" />
+            </svg>
+            <svg id="view-icon-expanded" style="display:none" xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+              viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7" />
+              <rect x="14" y="3" width="7" height="7" />
+              <rect x="14" y="14" width="7" height="7" />
+              <rect x="3" y="14" width="7" height="7" />
+            </svg>
+          </button>
+        </div>
+        <input type="search" id="search-input" placeholder="Buscar en tus notas...">
+        <ul id="notesList"></ul>
+      </div>
+
+      <div id="tab-trash" class="tab-panel">
+        <div class="history-header">
+          <h2>Papelera</h2>
+          <button id="empty-trash-btn" class="secondary small-btn danger-text">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="3 6 5 6 21 6"></polyline>
+              <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+              <line x1="10" y1="11" x2="10" y2="17"></line>
+              <line x1="14" y1="11" x2="14" y2="17"></line>
+            </svg>
+            Vaciar
+          </button>
+        </div>
+        <ul id="trashList"></ul>
+      </div>
+
+
+
+      <div id="tab-sync" class="tab-panel">
+        <h2>Cuenta de Google</h2>
+        <p class="text-muted small-text">
+          Sincroniza tus notas con Google Drive para tener una copia de seguridad y acceder a ellas desde cualquier
+          lugar. Se utiliza el espacio de almacenamiento gratuito de tu cuenta de Google. No hay costos asociados.
+        </p>
+        <p id="sync-logged-out-msg" class="text-muted small-text" style="display: none;">
+          Inicia sesión para poder subir o bajar tus notas.
+        </p>
+        <div id="sync-actions" style="display: none; flex-direction: column; gap: 16px;">
+          <div class="sync-option">
+            <label for="auto-sync-toggle" class="text-muted">Sincronización automática</label>
+            <label class="switch">
+              <input type="checkbox" id="auto-sync-toggle">
+              <span class="slider round"></span>
+            </label>
+          </div>
+          <div class="manual-sync-actions">
+            <button id="upload-btn" class="secondary">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 16 12 12 8 16" />
+                <line x1="12" y1="12" x2="12" y2="21" />
+                <path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3" />
+                <polyline points="16 16 12 12 8 16" />
+              </svg>
+              Subir notas a Drive
+            </button>
+            <p class="text-muted small-text">Reemplaza la copia de Drive con tus notas locales.</p>
+            <button id="download-btn" class="secondary">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="8 17 12 21 16 17" />
+                <line x1="12" y1="12" x2="12" y2="21" />
+                <path d="M20.88 18.09A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.29" />
+              </svg>
+              Bajar notas de Drive
+            </button>
+            <p class="text-muted small-text">Reemplaza tus notas locales con la copia de Drive.</p>
+          </div>
+          <button id="logout-btn" class="secondary danger-text" title="Cerrar sesión">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+              <polyline points="16 17 21 12 16 7" />
+              <line x1="21" y1="12" x2="9" y2="12" />
+            </svg>
+            Cerrar sesión
+          </button>
+        </div>
+        <p class="text-muted" id="sync-loading-msg" style="display: none;">Comprobando estado de la conexión...</p>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="popup.js"></script>
+</body>
+
+</html>
